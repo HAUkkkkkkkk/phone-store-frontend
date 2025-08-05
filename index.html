@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>Phone Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body style="background: url('{background_url}') repeat;">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="menu">
+      <div class="logo">
+        <img class="logo-img" src="./images (1).jpg" alt="Logo" width="100" />
+      </div>
+      <div class="menu-search">
+        <input type="text" placeholder="Search..." class="menu_search-input" />
+      </div>
+    </div>
+    <div class="banner">
+      <img src="./iphone-16-banner-2.jpg" alt="Banner" width="100%" />
+    </div>
+  </header>
+
+  <!-- Title -->
+  <h2>TOP MẪU ĐIỆN THOẠI BÁN CHẠY TRONG NĂM 2025</h2>
+
+  <!-- Product List -->
+  <div class="product-list">
+    <!-- Product 1 -->
+    <div class="product-card" data-id="1" data-name="iPhone 14 Pro Max" data-price="99" data-image="./apple-iphone-14-1.jpg">
+      <img src="./apple-iphone-14-1.jpg" alt="Phone" />
+      <h3>iPhone 14 Pro Max</h3>
+      <p>$99</p>
+      <div class="item-actions">
+        <button onclick="location.href='product-detail.html?id=1'"><i class="fas fa-bolt"></i> Mua ngay</button>
+        <button onclick="addToCart(this)" class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" data-id="2" data-name="iPhone 15 Pro Max" data-price="199" data-image="./image.png">
+      <img src="./image.png" alt="Phone" />
+      <h3>iPhone 15 Pro Max</h3>
+      <p>$199</p>
+      <div class="item-actions">
+        <button onclick="location.href='product-detail.html?id=2'"><i class="fas fa-bolt"></i> Mua ngay</button>
+        <button onclick="addToCart(this)" class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng</button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card" data-id="3" data-name="iPhone 15 Pro Max" data-price="299" data-image="./image.png">
+      <img src="./image.png" alt="Phone" />
+      <h3>iPhone 15 Pro Max</h3>
+      <p>$299</p>
+      <div class="item-actions">
+        <button onclick="location.href='product-detail.html?id=3'"><i class="fas fa-bolt"></i> Mua ngay</button>
+        <button onclick="addToCart(this)" class="add-to-cart"><i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng</button>
+      </div>
+    </div>
+    
+    <!-- Thêm các sản phẩm khác ở đây tương tự -->
+  </div>
+
+  <!-- Nút xem giỏ hàng -->
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="cart.html" class="btn btn-cart"><i class="fa fa-shopping-cart"></i> Xem giỏ hàng</a>
+  </div>
+
+  <!-- Giỏ hàng (nếu dùng chung trang) -->
+  <div id="cart-section">
+    <div id="cart-items"></div>
+  </div>
+
+<!-- Khu vực hiển thị thông tin -->
+<div id="info-box" style="padding: 20px; background-color: #f8f8f8; margin: 20px; border: 1px solid #ccc; display: none;">
+  <h3 id="info-title"></h3>
+  <p id="info-content"></p>
+</div>
+
+
+  <!-- JavaScript -->
+  <script>
+  function addToCart(btn) {
+    const productCard = btn.closest('.product-card');
+    const name = productCard.querySelector('h3').innerText;
+    const price = parseFloat(productCard.querySelector('p').innerText.replace('$', ''));
+    const image = productCard.querySelector('img').getAttribute('src');
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(p => p.name === name);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Đã thêm vào giỏ hàng!");
+  }
+
+  document.querySelectorAll(".add-to-cart").forEach(btn => {
+    btn.addEventListener("click", function() {
+      addToCart(this);
+    });
+  });
+</script>
+<script>
+  const infoMap = {
+    'store-location': {
+      title: "Tìm cửa hàng",
+      content: "Bạn có thể tìm các chi nhánh của chúng tôi tại TP.HCM, Hà Nội, Đà Nẵng, Cần Thơ,..."
+    },
+    'nearest-store': {
+      title: "Tìm cửa hàng gần nhất",
+      content: "Hệ thống sẽ tự động định vị và đề xuất cửa hàng gần bạn nhất."
+    },
+    'remote-buy': {
+      title: "Mua hàng từ xa",
+      content: "Đặt hàng qua hotline hoặc website, giao tận nơi toàn quốc."
+    },
+    'visit-store': {
+      title: "Đến trực tiếp cửa hàng",
+      content: "Mời bạn ghé cửa hàng gần nhất để được tư vấn & trải nghiệm sản phẩm."
+    },
+    'store-quality': {
+      title: "Đánh giá chất lượng cửa hàng",
+      content: "Hãy chia sẻ trải nghiệm của bạn tại cửa hàng để chúng tôi phục vụ tốt hơn."
+    },
+    'phone-support': {
+      title: "Hỗ trợ trực tiếp qua điện thoại",
+      content: "Gọi đến số hotline 10109090 để được hỗ trợ nhanh chóng."
+    },
+    'product-details': {
+      title: "Thông tin chi tiết của các dòng máy",
+      content: "Xem chi tiết cấu hình, hiệu năng, đánh giá từng sản phẩm ngay tại trang chi tiết."
+    },
+    'hotline': {
+      title: "Hotline",
+      content: "Liên hệ tổng đài chăm sóc khách hàng: 10109090 (8:00 - 21:00 hàng ngày)."
+    },
+    'customer-care': {
+      title: "Trung tâm chăm sóc khách hàng",
+      content: "Luôn đồng hành và hỗ trợ bạn trong suốt quá trình sử dụng sản phẩm."
+    },
+    'installment-support': {
+      title: "Hỗ trợ trả góp",
+      content: "Thủ tục đơn giản, duyệt nhanh, lãi suất ưu đãi chỉ từ 0%."
+    },
+    'trade-in': {
+      title: "Thu cũ đổi mới",
+      content: "Đổi điện thoại cũ lấy điện thoại mới dễ dàng và tiết kiệm."
+    },
+    'monthly-deals': {
+      title: "Thông tin ưu đãi hàng tháng",
+      content: "Cập nhật ưu đãi hấp dẫn mỗi tháng tại website hoặc cửa hàng."
+    },
+    'student-voucher': {
+      title: "Voucher học sinh sinh viên",
+      content: "Giảm giá đặc biệt cho học sinh, sinh viên khi mua điện thoại, laptop."
+    },
+    'product-quality': {
+      title: "Đánh giá chất lượng sản phẩm",
+      content: "Bạn có thể xem và để lại đánh giá sản phẩm ngay trong trang chi tiết sản phẩm."
+    },
+    'chat-store': {
+      title: "Chat với cửa hàng",
+      content: "Trò chuyện trực tiếp với nhân viên tư vấn để được giải đáp nhanh chóng."
+    },
+    'receive-deals': {
+      title: "Nhận ưu đãi",
+      content: "Đăng ký nhận email/SMS để không bỏ lỡ các khuyến mãi hấp dẫn."
+    }
+  };
+
+  function showInfo(key) {
+    const info = infoMap[key];
+    if (info) {
+      document.getElementById("info-title").innerText = info.title;
+      document.getElementById("info-content").innerText = info.content;
+      document.getElementById("info-box").style.display = "block";
+    }
+  }
+</script>
+<!DOCTYPE html>
+<html lang="vi">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer {
+      background-color: #f0f0f0;
+      padding: 40px 20px;
+      border-top: 1px solid #ccc;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .foote_top-list {
+      list-style-type: none;
+      padding: 0;
+      width: 22%;
+      min-width: 200px;
+    }
+
+    .foote_top-list li {
+      margin-bottom: 10px;
+      cursor: pointer;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+
+    .foote_top-list li:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    #info-box {
+      display: none;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    #info-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    #info-content {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Responsive styles */
+    /* Các kiểu mặc định cho màn hình lớn (Desktop First) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cột trên desktop */
+    gap: 20px;
+}
+
+/* --- */
+
+/* Responsive cho máy tính bảng (Tablets - ví dụ: dưới 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+        gap: 15px;
+    }
+    h1 {
+        font-size: 2.5em; /* Giảm kích thước chữ */
+    }
+}
+
+/* --- */
+
+/* Responsive cho điện thoại thông minh (Smartphones - ví dụ: dưới 768px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+        gap: 10px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    /* Ẩn các cột không cần thiết trong bảng */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    tr {
+        border: 1px solid #ccc;
+        margin-bottom: 5px;
+        padding: 5px;
+    }
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+    }
+    td:before {
+        content: attr(data-label); /* Dùng data-label để hiển thị tiêu đề */
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        text-align: right;
+    }
+}
+
+/* --- */
+
+/* Responsive cho màn hình siêu nhỏ (Small Phones - ví dụ: dưới 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px; /* Giảm kích thước chữ tổng thể */
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .button {
+        padding: 8px 12px; /* Giảm padding nút */
+        font-size: 0.9em;
+    }
+    /* Các điều chỉnh cụ thể khác cho bố cục form, hình ảnh... */
+}
+    
+  </style>
+<!-- ...existing code... -->
+</head>
+<body>
+
+<footer class="footer">
+  <div class="footer-top">
+    <ul class="foote_top-list">
+      <li onclick="showInfo('Tìm cửa hàng', 'Bạn có thể tìm cửa hàng gần nhất bằng GPS hoặc tra cứu danh sách.')">Tìm cửa hàng</li>
+      <li onclick="showInfo('Tìm cửa hàng gần nhất', 'Chúng tôi gợi ý cửa hàng gần nhất dựa trên vị trí của bạn.')">Tìm cửa hàng gần nhất</li>
+      <li onclick="showInfo('Mua hàng từ xa', 'Đặt hàng online và giao hàng tận nơi trên toàn quốc.')">Mua hàng từ xa</li>
+      <li onclick="showInfo('Đến trực tiếp cửa hàng', 'Hãy ghé cửa hàng gần nhất để được trải nghiệm sản phẩm.')">Đến trực tiếp cửa hàng</li>
+    </ul>
+    <ul class="foote_top-list">
+      <li onclick="showInfo('Đánh giá chất lượng cửa hàng', 'Hãy để lại đánh giá để chúng tôi phục vụ bạn tốt hơn.')">Đánh giá chất lượng cửa hàng</li>
+      <li onclick="showInfo('Hỗ trợ qua điện thoại', 'Liên hệ hotline: 1900 1001 để được tư vấn miễn phí.')">Hỗ trợ trực tiếp qua điện thoại</li>
+      <li onclick="showInfo('Thông tin dòng máy', 'Chi tiết về tất cả dòng máy mới nhất tại cửa hàng.')">Thông tin chi tiết của các dòng máy</li>
+      <li onclick="showInfo('Số hotline', 'Hotline tổng đài hỗ trợ: 1010 9090 (7h-22h)')">Số hotline 10109090</li>
+    </ul>
+    <ul class="foote_top-list">
+      <li onclick="showInfo('Chăm sóc khách hàng', 'Chúng tôi luôn lắng nghe ý kiến từ khách hàng.')">Trung tâm chăm sóc khách hàng</li>
+      <li onclick="showInfo('Hỗ trợ trả góp', 'Mua trước trả sau với nhiều ưu đãi, lãi suất 0%.')">Hỗ trợ trả góp</li>
+      <li onclick="showInfo('Thu cũ đổi mới', 'Đổi máy cũ lấy máy mới với giá tốt.')">Thu cũ đổi mới</li>
+      <li onclick="showInfo('Ưu đãi hàng tháng', 'Chương trình khuyến mãi hấp dẫn cập nhật mỗi tháng.')">Thông tin ưu đãi hàng tháng</li>
+    </ul>
+    <ul class="foote_top-list">
+      <li onclick="showInfo('Voucher sinh viên', 'Ưu đãi 10% dành riêng cho học sinh, sinh viên.')">Voucher cho học sinh sinh viên</li>
+      <li onclick="showInfo('Đánh giá sản phẩm', 'Chia sẻ cảm nhận để giúp người khác chọn mua.')">Đánh giá chất lượng sản phẩm</li>
+      <li onclick="showInfo('Chat với cửa hàng', 'Trò chuyện trực tiếp với nhân viên hỗ trợ.')">Chat với cửa hàng</li>
+      <li onclick="showInfo('Nhận ưu đãi', 'Đăng ký email để nhận thông báo khuyến mãi.')">Nhận ưu đãi</li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Hộp hiển thị thông tin -->
+<div id="info-box">
+  <div id="info-title"></div>
+  <div id="info-content"></div>
+</div>
+
+<script>
+  function showInfo(title, content) {
+    document.getElementById("info-title").innerText = title;
+    document.getElementById("info-content").innerText = content;
+    document.getElementById("info-box").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+

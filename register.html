@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>Đăng ký tài khoản</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-links {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .form-links a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    /* Các kiểu mặc định cho màn hình lớn (Desktop First) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cột trên desktop */
+    gap: 20px;
+}
+
+/* --- */
+
+/* Responsive cho máy tính bảng (Tablets - ví dụ: dưới 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+        gap: 15px;
+    }
+    h1 {
+        font-size: 2.5em; /* Giảm kích thước chữ */
+    }
+}
+
+/* --- */
+
+/* Responsive cho điện thoại thông minh (Smartphones - ví dụ: dưới 768px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+        gap: 10px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    /* Ẩn các cột không cần thiết trong bảng */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    tr {
+        border: 1px solid #ccc;
+        margin-bottom: 5px;
+        padding: 5px;
+    }
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+    }
+    td:before {
+        content: attr(data-label); /* Dùng data-label để hiển thị tiêu đề */
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        text-align: right;
+    }
+}
+
+/* --- */
+
+/* Responsive cho màn hình siêu nhỏ (Small Phones - ví dụ: dưới 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px; /* Giảm kích thước chữ tổng thể */
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .button {
+        padding: 8px 12px; /* Giảm padding nút */
+        font-size: 0.9em;
+    }
+    /* Các điều chỉnh cụ thể khác cho bố cục form, hình ảnh... */
+}
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Đăng ký tài khoản</h2>
+    <form onsubmit="handleRegister(event)">
+      <input type="text" id="username" placeholder="Tên đăng nhập" required />
+      <input type="password" id="password" placeholder="Mật khẩu" required />
+      <button type="submit">Đăng ký</button>
+    </form>
+    <div class="form-links">
+      <a href="login.html">Đã có tài khoản? Đăng nhập</a>
+    </div>
+  </div>
+
+  <script>
+    function handleRegister(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      if (users.some(user => user.username === username)) {
+        alert("Tên đăng nhập đã tồn tại!");
+        return;
+      }
+
+      users.push({ username, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Đăng ký thành công!");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
